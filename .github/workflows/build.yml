@@ -28,6 +28,22 @@ jobs:
         run: |
           unzip -q MyLoveReplyAI-Mobile-Project.zip -d extracted
 
+      - name: Fix JVM target (Java 17 & Kotlin 17)
+        working-directory: extracted/MyLoveReplyAI/app
+        run: |
+          cat << 'EOF' >> build.gradle
+
+          android {
+              compileOptions {
+                  sourceCompatibility JavaVersion.VERSION_17
+                  targetCompatibility JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = '17'
+              }
+          }
+          EOF
+
       - name: Build APK
         working-directory: extracted/MyLoveReplyAI
         run: gradle assembleDebug
